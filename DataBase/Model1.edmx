@@ -1,0 +1,2019 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище WallStoreModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AccessLogs">
+          <Key>
+            <PropertyRef Name="LogID" />
+          </Key>
+          <Property Name="LogID" Type="int" Nullable="false" />
+          <Property Name="EmployeID" Type="int" />
+          <Property Name="EntryTime" Type="datetime" Nullable="false" />
+          <Property Name="ExitTime" Type="datetime" />
+        </EntityType>
+        <EntityType Name="EmployeeAccess">
+          <Key>
+            <PropertyRef Name="AccesID" />
+          </Key>
+          <Property Name="AccesID" Type="int" Nullable="false" />
+          <Property Name="EmployeeID" Type="int" />
+          <Property Name="EquipmentID" Type="int" />
+        </EntityType>
+        <EntityType Name="Employees">
+          <Key>
+            <PropertyRef Name="EmployeeID" />
+          </Key>
+          <Property Name="EmployeeID" Type="int" Nullable="false" />
+          <Property Name="Surname" Type="nvarchar" MaxLength="50" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="Patronymic" Type="nvarchar" MaxLength="50" />
+          <Property Name="Birthday" Type="date" />
+          <Property Name="PassportSeries" Type="nvarchar" MaxLength="10" />
+          <Property Name="PassportNumber" Type="nvarchar" MaxLength="20" />
+          <Property Name="IdStatus" Type="int" />
+          <Property Name="IdPosition" Type="int" />
+          <Property Name="IdHealth" Type="int" />
+        </EntityType>
+        <EntityType Name="Eqipment">
+          <Key>
+            <PropertyRef Name="EqipmentID" />
+          </Key>
+          <Property Name="EqipmentID" Type="int" Nullable="false" />
+          <Property Name="NameEquipment" Type="nvarchar" MaxLength="100" />
+          <Property Name="WorkShop" Type="int" />
+        </EntityType>
+        <EntityType Name="FamilyStatus">
+          <Key>
+            <PropertyRef Name="StatusID" />
+          </Key>
+          <Property Name="StatusID" Type="int" Nullable="false" />
+          <Property Name="NameStatus" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Health">
+          <Key>
+            <PropertyRef Name="HealthID" />
+          </Key>
+          <Property Name="HealthID" Type="int" Nullable="false" />
+          <Property Name="NameHealth" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Logins">
+          <Key>
+            <PropertyRef Name="LoginID" />
+          </Key>
+          <Property Name="LoginID" Type="int" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="50" />
+          <Property Name="EmployeeID" Type="int" />
+        </EntityType>
+        <EntityType Name="Materials">
+          <Key>
+            <PropertyRef Name="MaterialID" />
+          </Key>
+          <Property Name="MaterialID" Type="int" Nullable="false" />
+          <Property Name="MaterialType" Type="int" />
+          <Property Name="NameMaterial" Type="nvarchar" MaxLength="255" />
+          <Property Name="UnitId" Type="int" />
+          <Property Name="QuantityPerPackage" Type="int" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="ImagePath" Type="nvarchar" MaxLength="255" />
+          <Property Name="MinSockQuantity" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="StockQuantuty" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="PricePerUnit" Type="decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="MaterialSupplies">
+          <Key>
+            <PropertyRef Name="MaterialSupplyID" />
+          </Key>
+          <Property Name="MaterialSupplyID" Type="int" Nullable="false" />
+          <Property Name="SupplierID" Type="int" />
+          <Property Name="SupplyDate" Type="date" />
+        </EntityType>
+        <EntityType Name="MaterialType">
+          <Key>
+            <PropertyRef Name="MaterialTypeID" />
+          </Key>
+          <Property Name="MaterialTypeID" Type="int" Nullable="false" />
+          <Property Name="NameType" Type="nvarchar" MaxLength="50" />
+          <Property Name="ProcentOfSpoilage" Type="decimal" Precision="5" Scale="2" />
+        </EntityType>
+        <EntityType Name="PartnerDiscount">
+          <Key>
+            <PropertyRef Name="DiscountID" />
+          </Key>
+          <Property Name="DiscountID" Type="int" Nullable="false" />
+          <Property Name="PartnerID" Type="int" />
+          <Property Name="TotalSalesVolume" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrentDiscount" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="CalculationDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Partners">
+          <Key>
+            <PropertyRef Name="PartnerID" />
+          </Key>
+          <Property Name="PartnerID" Type="int" Nullable="false" />
+          <Property Name="CompanyName" Type="nvarchar" MaxLength="100" />
+          <Property Name="UrAdress" Type="nvarchar(max)" />
+          <Property Name="INN" Type="nvarchar" MaxLength="50" />
+          <Property Name="DirectorFullName" Type="nvarchar" MaxLength="100" />
+          <Property Name="Phone" Type="nvarchar" MaxLength="50" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" />
+          <Property Name="LogoPath" Type="nvarchar" MaxLength="255" />
+          <Property Name="Raiting" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="TypeId" Type="int" />
+        </EntityType>
+        <EntityType Name="PartnerSalesHistory">
+          <Key>
+            <PropertyRef Name="SaleID" />
+          </Key>
+          <Property Name="SaleID" Type="int" Nullable="false" />
+          <Property Name="PartnerID" Type="int" />
+          <Property Name="RequestID" Type="int" />
+          <Property Name="SaleDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Position">
+          <Key>
+            <PropertyRef Name="PositionID" />
+          </Key>
+          <Property Name="PositionID" Type="int" Nullable="false" />
+          <Property Name="NamePosition" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Product">
+          <Key>
+            <PropertyRef Name="ProductID" />
+          </Key>
+          <Property Name="ProductID" Type="int" Nullable="false" />
+          <Property Name="Article" Type="nvarchar" MaxLength="50" />
+          <Property Name="ProductTypeId" Type="int" />
+          <Property Name="NameProduct" Type="nvarchar" MaxLength="255" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="ImagePath" Type="nvarchar" MaxLength="255" />
+          <Property Name="MinPrice" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="WeightNETTO" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CostPrice" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="WorkshopID" Type="int" />
+        </EntityType>
+        <EntityType Name="ProductBillOfMaterials">
+          <Key>
+            <PropertyRef Name="ProductBillOfMaterials" />
+          </Key>
+          <Property Name="ProductBillOfMaterials" Type="int" Nullable="false" />
+          <Property Name="ProductID" Type="int" />
+          <Property Name="MaterialID" Type="int" />
+          <Property Name="QuantityRequired" Type="decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="ProductionOrders">
+          <Key>
+            <PropertyRef Name="PodOrderID" />
+          </Key>
+          <Property Name="PodOrderID" Type="int" Nullable="false" />
+          <Property Name="RequestID" Type="int" />
+          <Property Name="StartsDate" Type="datetime" />
+          <Property Name="PlannedEndDate" Type="datetime" />
+          <Property Name="ActualEndDate" Type="datetime" />
+          <Property Name="StatusID" Type="int" />
+          <Property Name="MasterEmpID" Type="int" />
+          <Property Name="WorkShopID" Type="int" />
+        </EntityType>
+        <EntityType Name="ProductType">
+          <Key>
+            <PropertyRef Name="ProductTypeID" />
+          </Key>
+          <Property Name="ProductTypeID" Type="int" Nullable="false" />
+          <Property Name="NameTypeProducts" Type="nvarchar" MaxLength="50" />
+          <Property Name="TypeCoefficient" Type="decimal" Precision="5" Scale="2" />
+        </EntityType>
+        <EntityType Name="RequestDetails">
+          <Key>
+            <PropertyRef Name="RequestDetailsID" />
+          </Key>
+          <Property Name="RequestDetailsID" Type="int" Nullable="false" />
+          <Property Name="RequestID" Type="int" />
+          <Property Name="ProductID" Type="int" />
+          <Property Name="Quantity" Type="int" />
+        </EntityType>
+        <EntityType Name="RequestPartners">
+          <Key>
+            <PropertyRef Name="RequestID" />
+          </Key>
+          <Property Name="RequestID" Type="int" Nullable="false" />
+          <Property Name="PartnerID" Type="int" />
+          <Property Name="ManagerID" Type="int" />
+          <Property Name="RequestDte" Type="datetime" />
+          <Property Name="StatusID" Type="int" />
+          <Property Name="TotalAmount" Type="decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="SalesPoint">
+          <Key>
+            <PropertyRef Name="SalePointID" />
+          </Key>
+          <Property Name="SalePointID" Type="int" Nullable="false" />
+          <Property Name="Adress" Type="nvarchar(max)" />
+          <Property Name="IdPartner" Type="int" />
+        </EntityType>
+        <EntityType Name="Status">
+          <Key>
+            <PropertyRef Name="StatusID" />
+          </Key>
+          <Property Name="StatusID" Type="int" Nullable="false" />
+          <Property Name="NameStatus" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Suppliers">
+          <Key>
+            <PropertyRef Name="SupplierID" />
+          </Key>
+          <Property Name="SupplierID" Type="int" Nullable="false" />
+          <Property Name="SupplierTypeID" Type="int" />
+          <Property Name="SupplierName" Type="nvarchar" MaxLength="100" />
+          <Property Name="INNSupplier" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="SupplyDetails">
+          <Key>
+            <PropertyRef Name="SupplyDetailsID" />
+          </Key>
+          <Property Name="SupplyDetailsID" Type="int" Nullable="false" />
+          <Property Name="SupplyID" Type="int" />
+          <Property Name="MaterialID" Type="int" />
+          <Property Name="Quantity" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Price" Type="decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="TypesOfBissnes">
+          <Key>
+            <PropertyRef Name="TypeID" />
+          </Key>
+          <Property Name="TypeID" Type="int" Nullable="false" />
+          <Property Name="NameType" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="UnitOfMeasure">
+          <Key>
+            <PropertyRef Name="UnitID" />
+          </Key>
+          <Property Name="UnitID" Type="int" Nullable="false" />
+          <Property Name="NameUnit" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Workshop">
+          <Key>
+            <PropertyRef Name="WorkshopID" />
+          </Key>
+          <Property Name="WorkshopID" Type="int" Nullable="false" />
+          <Property Name="NameWorkshop" Type="nvarchar" MaxLength="100" />
+          <Property Name="DirectorWorkShop" Type="int" />
+          <Property Name="CountPeople" Type="int" />
+        </EntityType>
+        <Association Name="FK_AccessLogs_Employees">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="0..1" />
+          <End Role="AccessLogs" Type="Self.AccessLogs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="EmployeeID" />
+            </Principal>
+            <Dependent Role="AccessLogs">
+              <PropertyRef Name="EmployeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EmployeeAccess_Employees">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="0..1" />
+          <End Role="EmployeeAccess" Type="Self.EmployeeAccess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="EmployeeID" />
+            </Principal>
+            <Dependent Role="EmployeeAccess">
+              <PropertyRef Name="EmployeeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EmployeeAccess_Eqipment">
+          <End Role="Eqipment" Type="Self.Eqipment" Multiplicity="0..1" />
+          <End Role="EmployeeAccess" Type="Self.EmployeeAccess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Eqipment">
+              <PropertyRef Name="EqipmentID" />
+            </Principal>
+            <Dependent Role="EmployeeAccess">
+              <PropertyRef Name="EquipmentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employees_FamilyStatus">
+          <End Role="FamilyStatus" Type="Self.FamilyStatus" Multiplicity="0..1" />
+          <End Role="Employees" Type="Self.Employees" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FamilyStatus">
+              <PropertyRef Name="StatusID" />
+            </Principal>
+            <Dependent Role="Employees">
+              <PropertyRef Name="IdStatus" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employees_Health">
+          <End Role="Health" Type="Self.Health" Multiplicity="0..1" />
+          <End Role="Employees" Type="Self.Employees" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Health">
+              <PropertyRef Name="HealthID" />
+            </Principal>
+            <Dependent Role="Employees">
+              <PropertyRef Name="IdHealth" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employees_Position">
+          <End Role="Position" Type="Self.Position" Multiplicity="0..1" />
+          <End Role="Employees" Type="Self.Employees" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Position">
+              <PropertyRef Name="PositionID" />
+            </Principal>
+            <Dependent Role="Employees">
+              <PropertyRef Name="IdPosition" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Eqipment_Workshop">
+          <End Role="Workshop" Type="Self.Workshop" Multiplicity="0..1" />
+          <End Role="Eqipment" Type="Self.Eqipment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Workshop">
+              <PropertyRef Name="WorkshopID" />
+            </Principal>
+            <Dependent Role="Eqipment">
+              <PropertyRef Name="WorkShop" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Logins_Employees">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="0..1" />
+          <End Role="Logins" Type="Self.Logins" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="EmployeeID" />
+            </Principal>
+            <Dependent Role="Logins">
+              <PropertyRef Name="EmployeeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Materials_MaterialType">
+          <End Role="MaterialType" Type="Self.MaterialType" Multiplicity="0..1" />
+          <End Role="Materials" Type="Self.Materials" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MaterialType">
+              <PropertyRef Name="MaterialTypeID" />
+            </Principal>
+            <Dependent Role="Materials">
+              <PropertyRef Name="MaterialType" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Materials_UnitOfMeasure">
+          <End Role="UnitOfMeasure" Type="Self.UnitOfMeasure" Multiplicity="0..1" />
+          <End Role="Materials" Type="Self.Materials" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UnitOfMeasure">
+              <PropertyRef Name="UnitID" />
+            </Principal>
+            <Dependent Role="Materials">
+              <PropertyRef Name="UnitId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MaterialSupplies_Suppliers">
+          <End Role="Suppliers" Type="Self.Suppliers" Multiplicity="0..1" />
+          <End Role="MaterialSupplies" Type="Self.MaterialSupplies" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Suppliers">
+              <PropertyRef Name="SupplierID" />
+            </Principal>
+            <Dependent Role="MaterialSupplies">
+              <PropertyRef Name="SupplierID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PartnerDiscount_Partners">
+          <End Role="Partners" Type="Self.Partners" Multiplicity="0..1" />
+          <End Role="PartnerDiscount" Type="Self.PartnerDiscount" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Partners">
+              <PropertyRef Name="PartnerID" />
+            </Principal>
+            <Dependent Role="PartnerDiscount">
+              <PropertyRef Name="PartnerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Partners_TypesOfBissnes">
+          <End Role="TypesOfBissnes" Type="Self.TypesOfBissnes" Multiplicity="0..1" />
+          <End Role="Partners" Type="Self.Partners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TypesOfBissnes">
+              <PropertyRef Name="TypeID" />
+            </Principal>
+            <Dependent Role="Partners">
+              <PropertyRef Name="TypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PartnerSalesHistory_Partners">
+          <End Role="Partners" Type="Self.Partners" Multiplicity="0..1" />
+          <End Role="PartnerSalesHistory" Type="Self.PartnerSalesHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Partners">
+              <PropertyRef Name="PartnerID" />
+            </Principal>
+            <Dependent Role="PartnerSalesHistory">
+              <PropertyRef Name="PartnerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PartnerSalesHistory_RequestPartners">
+          <End Role="RequestPartners" Type="Self.RequestPartners" Multiplicity="0..1" />
+          <End Role="PartnerSalesHistory" Type="Self.PartnerSalesHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RequestPartners">
+              <PropertyRef Name="RequestID" />
+            </Principal>
+            <Dependent Role="PartnerSalesHistory">
+              <PropertyRef Name="RequestID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product_ProductType">
+          <End Role="ProductType" Type="Self.ProductType" Multiplicity="0..1" />
+          <End Role="Product" Type="Self.Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductType">
+              <PropertyRef Name="ProductTypeID" />
+            </Principal>
+            <Dependent Role="Product">
+              <PropertyRef Name="ProductTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product_Workshop">
+          <End Role="Workshop" Type="Self.Workshop" Multiplicity="0..1" />
+          <End Role="Product" Type="Self.Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Workshop">
+              <PropertyRef Name="WorkshopID" />
+            </Principal>
+            <Dependent Role="Product">
+              <PropertyRef Name="WorkshopID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductBillOfMaterials_Materials">
+          <End Role="Materials" Type="Self.Materials" Multiplicity="0..1" />
+          <End Role="ProductBillOfMaterials" Type="Self.ProductBillOfMaterials" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Materials">
+              <PropertyRef Name="MaterialID" />
+            </Principal>
+            <Dependent Role="ProductBillOfMaterials">
+              <PropertyRef Name="MaterialID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductBillOfMaterials_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="ProductBillOfMaterials" Type="Self.ProductBillOfMaterials" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="ProductID" />
+            </Principal>
+            <Dependent Role="ProductBillOfMaterials">
+              <PropertyRef Name="ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductionOrders_Employees">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="0..1" />
+          <End Role="ProductionOrders" Type="Self.ProductionOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="EmployeeID" />
+            </Principal>
+            <Dependent Role="ProductionOrders">
+              <PropertyRef Name="MasterEmpID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductionOrders_RequestPartners">
+          <End Role="RequestPartners" Type="Self.RequestPartners" Multiplicity="0..1" />
+          <End Role="ProductionOrders" Type="Self.ProductionOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RequestPartners">
+              <PropertyRef Name="RequestID" />
+            </Principal>
+            <Dependent Role="ProductionOrders">
+              <PropertyRef Name="RequestID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductionOrders_Status">
+          <End Role="Status" Type="Self.Status" Multiplicity="0..1" />
+          <End Role="ProductionOrders" Type="Self.ProductionOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Status">
+              <PropertyRef Name="StatusID" />
+            </Principal>
+            <Dependent Role="ProductionOrders">
+              <PropertyRef Name="StatusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductionOrders_Workshop">
+          <End Role="Workshop" Type="Self.Workshop" Multiplicity="0..1" />
+          <End Role="ProductionOrders" Type="Self.ProductionOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Workshop">
+              <PropertyRef Name="WorkshopID" />
+            </Principal>
+            <Dependent Role="ProductionOrders">
+              <PropertyRef Name="WorkShopID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RequestDetails_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="RequestDetails" Type="Self.RequestDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="ProductID" />
+            </Principal>
+            <Dependent Role="RequestDetails">
+              <PropertyRef Name="ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RequestDetails_RequestPartners">
+          <End Role="RequestPartners" Type="Self.RequestPartners" Multiplicity="0..1" />
+          <End Role="RequestDetails" Type="Self.RequestDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RequestPartners">
+              <PropertyRef Name="RequestID" />
+            </Principal>
+            <Dependent Role="RequestDetails">
+              <PropertyRef Name="RequestID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RequestPartners_Employees">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="0..1" />
+          <End Role="RequestPartners" Type="Self.RequestPartners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="EmployeeID" />
+            </Principal>
+            <Dependent Role="RequestPartners">
+              <PropertyRef Name="ManagerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RequestPartners_Partners">
+          <End Role="Partners" Type="Self.Partners" Multiplicity="0..1" />
+          <End Role="RequestPartners" Type="Self.RequestPartners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Partners">
+              <PropertyRef Name="PartnerID" />
+            </Principal>
+            <Dependent Role="RequestPartners">
+              <PropertyRef Name="PartnerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RequestPartners_Status">
+          <End Role="Status" Type="Self.Status" Multiplicity="0..1" />
+          <End Role="RequestPartners" Type="Self.RequestPartners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Status">
+              <PropertyRef Name="StatusID" />
+            </Principal>
+            <Dependent Role="RequestPartners">
+              <PropertyRef Name="StatusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SalesPoint_Partners">
+          <End Role="Partners" Type="Self.Partners" Multiplicity="0..1" />
+          <End Role="SalesPoint" Type="Self.SalesPoint" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Partners">
+              <PropertyRef Name="PartnerID" />
+            </Principal>
+            <Dependent Role="SalesPoint">
+              <PropertyRef Name="IdPartner" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Suppliers_TypesOfBissnes">
+          <End Role="TypesOfBissnes" Type="Self.TypesOfBissnes" Multiplicity="0..1" />
+          <End Role="Suppliers" Type="Self.Suppliers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TypesOfBissnes">
+              <PropertyRef Name="TypeID" />
+            </Principal>
+            <Dependent Role="Suppliers">
+              <PropertyRef Name="SupplierTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SupplyDetails_Materials">
+          <End Role="Materials" Type="Self.Materials" Multiplicity="0..1" />
+          <End Role="SupplyDetails" Type="Self.SupplyDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Materials">
+              <PropertyRef Name="MaterialID" />
+            </Principal>
+            <Dependent Role="SupplyDetails">
+              <PropertyRef Name="MaterialID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SupplyDetails_MaterialSupplies">
+          <End Role="MaterialSupplies" Type="Self.MaterialSupplies" Multiplicity="0..1" />
+          <End Role="SupplyDetails" Type="Self.SupplyDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MaterialSupplies">
+              <PropertyRef Name="MaterialSupplyID" />
+            </Principal>
+            <Dependent Role="SupplyDetails">
+              <PropertyRef Name="SupplyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище WallStoreModelContainer">
+          <EntitySet Name="AccessLogs" EntityType="Self.AccessLogs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EmployeeAccess" EntityType="Self.EmployeeAccess" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Employees" EntityType="Self.Employees" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Eqipment" EntityType="Self.Eqipment" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FamilyStatus" EntityType="Self.FamilyStatus" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Health" EntityType="Self.Health" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Logins" EntityType="Self.Logins" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Materials" EntityType="Self.Materials" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MaterialSupplies" EntityType="Self.MaterialSupplies" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MaterialType" EntityType="Self.MaterialType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PartnerDiscount" EntityType="Self.PartnerDiscount" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Partners" EntityType="Self.Partners" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PartnerSalesHistory" EntityType="Self.PartnerSalesHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Position" EntityType="Self.Position" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Product" EntityType="Self.Product" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ProductBillOfMaterials" EntityType="Self.ProductBillOfMaterials" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ProductionOrders" EntityType="Self.ProductionOrders" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ProductType" EntityType="Self.ProductType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RequestDetails" EntityType="Self.RequestDetails" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RequestPartners" EntityType="Self.RequestPartners" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SalesPoint" EntityType="Self.SalesPoint" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Status" EntityType="Self.Status" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Suppliers" EntityType="Self.Suppliers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SupplyDetails" EntityType="Self.SupplyDetails" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TypesOfBissnes" EntityType="Self.TypesOfBissnes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UnitOfMeasure" EntityType="Self.UnitOfMeasure" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Workshop" EntityType="Self.Workshop" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_AccessLogs_Employees" Association="Self.FK_AccessLogs_Employees">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="AccessLogs" EntitySet="AccessLogs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EmployeeAccess_Employees" Association="Self.FK_EmployeeAccess_Employees">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="EmployeeAccess" EntitySet="EmployeeAccess" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EmployeeAccess_Eqipment" Association="Self.FK_EmployeeAccess_Eqipment">
+            <End Role="Eqipment" EntitySet="Eqipment" />
+            <End Role="EmployeeAccess" EntitySet="EmployeeAccess" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employees_FamilyStatus" Association="Self.FK_Employees_FamilyStatus">
+            <End Role="FamilyStatus" EntitySet="FamilyStatus" />
+            <End Role="Employees" EntitySet="Employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employees_Health" Association="Self.FK_Employees_Health">
+            <End Role="Health" EntitySet="Health" />
+            <End Role="Employees" EntitySet="Employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employees_Position" Association="Self.FK_Employees_Position">
+            <End Role="Position" EntitySet="Position" />
+            <End Role="Employees" EntitySet="Employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Eqipment_Workshop" Association="Self.FK_Eqipment_Workshop">
+            <End Role="Workshop" EntitySet="Workshop" />
+            <End Role="Eqipment" EntitySet="Eqipment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Logins_Employees" Association="Self.FK_Logins_Employees">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="Logins" EntitySet="Logins" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Materials_MaterialType" Association="Self.FK_Materials_MaterialType">
+            <End Role="MaterialType" EntitySet="MaterialType" />
+            <End Role="Materials" EntitySet="Materials" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Materials_UnitOfMeasure" Association="Self.FK_Materials_UnitOfMeasure">
+            <End Role="UnitOfMeasure" EntitySet="UnitOfMeasure" />
+            <End Role="Materials" EntitySet="Materials" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MaterialSupplies_Suppliers" Association="Self.FK_MaterialSupplies_Suppliers">
+            <End Role="Suppliers" EntitySet="Suppliers" />
+            <End Role="MaterialSupplies" EntitySet="MaterialSupplies" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PartnerDiscount_Partners" Association="Self.FK_PartnerDiscount_Partners">
+            <End Role="Partners" EntitySet="Partners" />
+            <End Role="PartnerDiscount" EntitySet="PartnerDiscount" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Partners_TypesOfBissnes" Association="Self.FK_Partners_TypesOfBissnes">
+            <End Role="TypesOfBissnes" EntitySet="TypesOfBissnes" />
+            <End Role="Partners" EntitySet="Partners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PartnerSalesHistory_Partners" Association="Self.FK_PartnerSalesHistory_Partners">
+            <End Role="Partners" EntitySet="Partners" />
+            <End Role="PartnerSalesHistory" EntitySet="PartnerSalesHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PartnerSalesHistory_RequestPartners" Association="Self.FK_PartnerSalesHistory_RequestPartners">
+            <End Role="RequestPartners" EntitySet="RequestPartners" />
+            <End Role="PartnerSalesHistory" EntitySet="PartnerSalesHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product_ProductType" Association="Self.FK_Product_ProductType">
+            <End Role="ProductType" EntitySet="ProductType" />
+            <End Role="Product" EntitySet="Product" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product_Workshop" Association="Self.FK_Product_Workshop">
+            <End Role="Workshop" EntitySet="Workshop" />
+            <End Role="Product" EntitySet="Product" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductBillOfMaterials_Materials" Association="Self.FK_ProductBillOfMaterials_Materials">
+            <End Role="Materials" EntitySet="Materials" />
+            <End Role="ProductBillOfMaterials" EntitySet="ProductBillOfMaterials" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductBillOfMaterials_Product" Association="Self.FK_ProductBillOfMaterials_Product">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="ProductBillOfMaterials" EntitySet="ProductBillOfMaterials" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductionOrders_Employees" Association="Self.FK_ProductionOrders_Employees">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="ProductionOrders" EntitySet="ProductionOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductionOrders_RequestPartners" Association="Self.FK_ProductionOrders_RequestPartners">
+            <End Role="RequestPartners" EntitySet="RequestPartners" />
+            <End Role="ProductionOrders" EntitySet="ProductionOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductionOrders_Status" Association="Self.FK_ProductionOrders_Status">
+            <End Role="Status" EntitySet="Status" />
+            <End Role="ProductionOrders" EntitySet="ProductionOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductionOrders_Workshop" Association="Self.FK_ProductionOrders_Workshop">
+            <End Role="Workshop" EntitySet="Workshop" />
+            <End Role="ProductionOrders" EntitySet="ProductionOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RequestDetails_Product" Association="Self.FK_RequestDetails_Product">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="RequestDetails" EntitySet="RequestDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RequestDetails_RequestPartners" Association="Self.FK_RequestDetails_RequestPartners">
+            <End Role="RequestPartners" EntitySet="RequestPartners" />
+            <End Role="RequestDetails" EntitySet="RequestDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RequestPartners_Employees" Association="Self.FK_RequestPartners_Employees">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="RequestPartners" EntitySet="RequestPartners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RequestPartners_Partners" Association="Self.FK_RequestPartners_Partners">
+            <End Role="Partners" EntitySet="Partners" />
+            <End Role="RequestPartners" EntitySet="RequestPartners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RequestPartners_Status" Association="Self.FK_RequestPartners_Status">
+            <End Role="Status" EntitySet="Status" />
+            <End Role="RequestPartners" EntitySet="RequestPartners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SalesPoint_Partners" Association="Self.FK_SalesPoint_Partners">
+            <End Role="Partners" EntitySet="Partners" />
+            <End Role="SalesPoint" EntitySet="SalesPoint" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Suppliers_TypesOfBissnes" Association="Self.FK_Suppliers_TypesOfBissnes">
+            <End Role="TypesOfBissnes" EntitySet="TypesOfBissnes" />
+            <End Role="Suppliers" EntitySet="Suppliers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SupplyDetails_Materials" Association="Self.FK_SupplyDetails_Materials">
+            <End Role="Materials" EntitySet="Materials" />
+            <End Role="SupplyDetails" EntitySet="SupplyDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SupplyDetails_MaterialSupplies" Association="Self.FK_SupplyDetails_MaterialSupplies">
+            <End Role="MaterialSupplies" EntitySet="MaterialSupplies" />
+            <End Role="SupplyDetails" EntitySet="SupplyDetails" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="WallStoreModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="AccessLogs">
+          <Key>
+            <PropertyRef Name="LogID" />
+          </Key>
+          <Property Name="LogID" Type="Int32" Nullable="false" />
+          <Property Name="EmployeID" Type="Int32" />
+          <Property Name="EntryTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ExitTime" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Employees" Relationship="Self.FK_AccessLogs_Employees" FromRole="AccessLogs" ToRole="Employees" />
+        </EntityType>
+        <EntityType Name="EmployeeAccess">
+          <Key>
+            <PropertyRef Name="AccesID" />
+          </Key>
+          <Property Name="AccesID" Type="Int32" Nullable="false" />
+          <Property Name="EmployeeID" Type="Int32" />
+          <Property Name="EquipmentID" Type="Int32" />
+          <NavigationProperty Name="Employees" Relationship="Self.FK_EmployeeAccess_Employees" FromRole="EmployeeAccess" ToRole="Employees" />
+          <NavigationProperty Name="Eqipment" Relationship="Self.FK_EmployeeAccess_Eqipment" FromRole="EmployeeAccess" ToRole="Eqipment" />
+        </EntityType>
+        <EntityType Name="Employees">
+          <Key>
+            <PropertyRef Name="EmployeeID" />
+          </Key>
+          <Property Name="EmployeeID" Type="Int32" Nullable="false" />
+          <Property Name="Surname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Patronymic" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Birthday" Type="DateTime" Precision="0" />
+          <Property Name="PassportSeries" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="PassportNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="IdStatus" Type="Int32" />
+          <Property Name="IdPosition" Type="Int32" />
+          <Property Name="IdHealth" Type="Int32" />
+          <NavigationProperty Name="AccessLogs" Relationship="Self.FK_AccessLogs_Employees" FromRole="Employees" ToRole="AccessLogs" />
+          <NavigationProperty Name="EmployeeAccess" Relationship="Self.FK_EmployeeAccess_Employees" FromRole="Employees" ToRole="EmployeeAccess" />
+          <NavigationProperty Name="FamilyStatus" Relationship="Self.FK_Employees_FamilyStatus" FromRole="Employees" ToRole="FamilyStatus" />
+          <NavigationProperty Name="Health" Relationship="Self.FK_Employees_Health" FromRole="Employees" ToRole="Health" />
+          <NavigationProperty Name="Position" Relationship="Self.FK_Employees_Position" FromRole="Employees" ToRole="Position" />
+          <NavigationProperty Name="Logins" Relationship="Self.FK_Logins_Employees" FromRole="Employees" ToRole="Logins" />
+          <NavigationProperty Name="ProductionOrders" Relationship="Self.FK_ProductionOrders_Employees" FromRole="Employees" ToRole="ProductionOrders" />
+          <NavigationProperty Name="RequestPartners" Relationship="Self.FK_RequestPartners_Employees" FromRole="Employees" ToRole="RequestPartners" />
+        </EntityType>
+        <EntityType Name="Eqipment">
+          <Key>
+            <PropertyRef Name="EqipmentID" />
+          </Key>
+          <Property Name="EqipmentID" Type="Int32" Nullable="false" />
+          <Property Name="NameEquipment" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="WorkShop" Type="Int32" />
+          <NavigationProperty Name="EmployeeAccess" Relationship="Self.FK_EmployeeAccess_Eqipment" FromRole="Eqipment" ToRole="EmployeeAccess" />
+          <NavigationProperty Name="Workshop1" Relationship="Self.FK_Eqipment_Workshop" FromRole="Eqipment" ToRole="Workshop" />
+        </EntityType>
+        <EntityType Name="FamilyStatus">
+          <Key>
+            <PropertyRef Name="StatusID" />
+          </Key>
+          <Property Name="StatusID" Type="Int32" Nullable="false" />
+          <Property Name="NameStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Employees" Relationship="Self.FK_Employees_FamilyStatus" FromRole="FamilyStatus" ToRole="Employees" />
+        </EntityType>
+        <EntityType Name="Health">
+          <Key>
+            <PropertyRef Name="HealthID" />
+          </Key>
+          <Property Name="HealthID" Type="Int32" Nullable="false" />
+          <Property Name="NameHealth" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Employees" Relationship="Self.FK_Employees_Health" FromRole="Health" ToRole="Employees" />
+        </EntityType>
+        <EntityType Name="Logins">
+          <Key>
+            <PropertyRef Name="LoginID" />
+          </Key>
+          <Property Name="LoginID" Type="Int32" Nullable="false" />
+          <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="EmployeeID" Type="Int32" />
+          <NavigationProperty Name="Employees" Relationship="Self.FK_Logins_Employees" FromRole="Logins" ToRole="Employees" />
+        </EntityType>
+        <EntityType Name="Materials">
+          <Key>
+            <PropertyRef Name="MaterialID" />
+          </Key>
+          <Property Name="MaterialID" Type="Int32" Nullable="false" />
+          <Property Name="MaterialType" Type="Int32" />
+          <Property Name="NameMaterial" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="UnitId" Type="Int32" />
+          <Property Name="QuantityPerPackage" Type="Int32" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ImagePath" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="MinSockQuantity" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="StockQuantuty" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="PricePerUnit" Type="Decimal" Precision="18" Scale="2" />
+          <NavigationProperty Name="MaterialType1" Relationship="Self.FK_Materials_MaterialType" FromRole="Materials" ToRole="MaterialType" />
+          <NavigationProperty Name="UnitOfMeasure" Relationship="Self.FK_Materials_UnitOfMeasure" FromRole="Materials" ToRole="UnitOfMeasure" />
+          <NavigationProperty Name="ProductBillOfMaterials" Relationship="Self.FK_ProductBillOfMaterials_Materials" FromRole="Materials" ToRole="ProductBillOfMaterials" />
+          <NavigationProperty Name="SupplyDetails" Relationship="Self.FK_SupplyDetails_Materials" FromRole="Materials" ToRole="SupplyDetails" />
+        </EntityType>
+        <EntityType Name="MaterialSupplies">
+          <Key>
+            <PropertyRef Name="MaterialSupplyID" />
+          </Key>
+          <Property Name="MaterialSupplyID" Type="Int32" Nullable="false" />
+          <Property Name="SupplierID" Type="Int32" />
+          <Property Name="SupplyDate" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="Suppliers" Relationship="Self.FK_MaterialSupplies_Suppliers" FromRole="MaterialSupplies" ToRole="Suppliers" />
+          <NavigationProperty Name="SupplyDetails" Relationship="Self.FK_SupplyDetails_MaterialSupplies" FromRole="MaterialSupplies" ToRole="SupplyDetails" />
+        </EntityType>
+        <EntityType Name="MaterialType">
+          <Key>
+            <PropertyRef Name="MaterialTypeID" />
+          </Key>
+          <Property Name="MaterialTypeID" Type="Int32" Nullable="false" />
+          <Property Name="NameType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ProcentOfSpoilage" Type="Decimal" Precision="5" Scale="2" />
+          <NavigationProperty Name="Materials" Relationship="Self.FK_Materials_MaterialType" FromRole="MaterialType" ToRole="Materials" />
+        </EntityType>
+        <EntityType Name="PartnerDiscount">
+          <Key>
+            <PropertyRef Name="DiscountID" />
+          </Key>
+          <Property Name="DiscountID" Type="Int32" Nullable="false" />
+          <Property Name="PartnerID" Type="Int32" />
+          <Property Name="TotalSalesVolume" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrentDiscount" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="CalculationDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Partners" Relationship="Self.FK_PartnerDiscount_Partners" FromRole="PartnerDiscount" ToRole="Partners" />
+        </EntityType>
+        <EntityType Name="Partners">
+          <Key>
+            <PropertyRef Name="PartnerID" />
+          </Key>
+          <Property Name="PartnerID" Type="Int32" Nullable="false" />
+          <Property Name="CompanyName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="UrAdress" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="INN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DirectorFullName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Phone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="LogoPath" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Raiting" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="TypeId" Type="Int32" />
+          <NavigationProperty Name="PartnerDiscount" Relationship="Self.FK_PartnerDiscount_Partners" FromRole="Partners" ToRole="PartnerDiscount" />
+          <NavigationProperty Name="TypesOfBissnes" Relationship="Self.FK_Partners_TypesOfBissnes" FromRole="Partners" ToRole="TypesOfBissnes" />
+          <NavigationProperty Name="PartnerSalesHistory" Relationship="Self.FK_PartnerSalesHistory_Partners" FromRole="Partners" ToRole="PartnerSalesHistory" />
+          <NavigationProperty Name="RequestPartners" Relationship="Self.FK_RequestPartners_Partners" FromRole="Partners" ToRole="RequestPartners" />
+          <NavigationProperty Name="SalesPoint" Relationship="Self.FK_SalesPoint_Partners" FromRole="Partners" ToRole="SalesPoint" />
+        </EntityType>
+        <EntityType Name="PartnerSalesHistory">
+          <Key>
+            <PropertyRef Name="SaleID" />
+          </Key>
+          <Property Name="SaleID" Type="Int32" Nullable="false" />
+          <Property Name="PartnerID" Type="Int32" />
+          <Property Name="RequestID" Type="Int32" />
+          <Property Name="SaleDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Partners" Relationship="Self.FK_PartnerSalesHistory_Partners" FromRole="PartnerSalesHistory" ToRole="Partners" />
+          <NavigationProperty Name="RequestPartners" Relationship="Self.FK_PartnerSalesHistory_RequestPartners" FromRole="PartnerSalesHistory" ToRole="RequestPartners" />
+        </EntityType>
+        <EntityType Name="Position">
+          <Key>
+            <PropertyRef Name="PositionID" />
+          </Key>
+          <Property Name="PositionID" Type="Int32" Nullable="false" />
+          <Property Name="NamePosition" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Employees" Relationship="Self.FK_Employees_Position" FromRole="Position" ToRole="Employees" />
+        </EntityType>
+        <EntityType Name="Product">
+          <Key>
+            <PropertyRef Name="ProductID" />
+          </Key>
+          <Property Name="ProductID" Type="Int32" Nullable="false" />
+          <Property Name="Article" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ProductTypeId" Type="Int32" />
+          <Property Name="NameProduct" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ImagePath" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="MinPrice" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="WeightNETTO" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CostPrice" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="WorkshopID" Type="Int32" />
+          <NavigationProperty Name="ProductType" Relationship="Self.FK_Product_ProductType" FromRole="Product" ToRole="ProductType" />
+          <NavigationProperty Name="Workshop" Relationship="Self.FK_Product_Workshop" FromRole="Product" ToRole="Workshop" />
+          <NavigationProperty Name="ProductBillOfMaterials" Relationship="Self.FK_ProductBillOfMaterials_Product" FromRole="Product" ToRole="ProductBillOfMaterials" />
+          <NavigationProperty Name="RequestDetails" Relationship="Self.FK_RequestDetails_Product" FromRole="Product" ToRole="RequestDetails" />
+        </EntityType>
+        <EntityType Name="ProductBillOfMaterials">
+          <Key>
+            <PropertyRef Name="ProductBillOfMaterials1" />
+          </Key>
+          <Property Name="ProductBillOfMaterials1" Type="Int32" Nullable="false" />
+          <Property Name="ProductID" Type="Int32" />
+          <Property Name="MaterialID" Type="Int32" />
+          <Property Name="QuantityRequired" Type="Decimal" Precision="18" Scale="2" />
+          <NavigationProperty Name="Materials" Relationship="Self.FK_ProductBillOfMaterials_Materials" FromRole="ProductBillOfMaterials" ToRole="Materials" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_ProductBillOfMaterials_Product" FromRole="ProductBillOfMaterials" ToRole="Product" />
+        </EntityType>
+        <EntityType Name="ProductionOrders">
+          <Key>
+            <PropertyRef Name="PodOrderID" />
+          </Key>
+          <Property Name="PodOrderID" Type="Int32" Nullable="false" />
+          <Property Name="RequestID" Type="Int32" />
+          <Property Name="StartsDate" Type="DateTime" Precision="3" />
+          <Property Name="PlannedEndDate" Type="DateTime" Precision="3" />
+          <Property Name="ActualEndDate" Type="DateTime" Precision="3" />
+          <Property Name="StatusID" Type="Int32" />
+          <Property Name="MasterEmpID" Type="Int32" />
+          <Property Name="WorkShopID" Type="Int32" />
+          <NavigationProperty Name="Employees" Relationship="Self.FK_ProductionOrders_Employees" FromRole="ProductionOrders" ToRole="Employees" />
+          <NavigationProperty Name="RequestPartners" Relationship="Self.FK_ProductionOrders_RequestPartners" FromRole="ProductionOrders" ToRole="RequestPartners" />
+          <NavigationProperty Name="Status" Relationship="Self.FK_ProductionOrders_Status" FromRole="ProductionOrders" ToRole="Status" />
+          <NavigationProperty Name="Workshop" Relationship="Self.FK_ProductionOrders_Workshop" FromRole="ProductionOrders" ToRole="Workshop" />
+        </EntityType>
+        <EntityType Name="ProductType">
+          <Key>
+            <PropertyRef Name="ProductTypeID" />
+          </Key>
+          <Property Name="ProductTypeID" Type="Int32" Nullable="false" />
+          <Property Name="NameTypeProducts" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TypeCoefficient" Type="Decimal" Precision="5" Scale="2" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_Product_ProductType" FromRole="ProductType" ToRole="Product" />
+        </EntityType>
+        <EntityType Name="RequestDetails">
+          <Key>
+            <PropertyRef Name="RequestDetailsID" />
+          </Key>
+          <Property Name="RequestDetailsID" Type="Int32" Nullable="false" />
+          <Property Name="RequestID" Type="Int32" />
+          <Property Name="ProductID" Type="Int32" />
+          <Property Name="Quantity" Type="Int32" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_RequestDetails_Product" FromRole="RequestDetails" ToRole="Product" />
+          <NavigationProperty Name="RequestPartners" Relationship="Self.FK_RequestDetails_RequestPartners" FromRole="RequestDetails" ToRole="RequestPartners" />
+        </EntityType>
+        <EntityType Name="RequestPartners">
+          <Key>
+            <PropertyRef Name="RequestID" />
+          </Key>
+          <Property Name="RequestID" Type="Int32" Nullable="false" />
+          <Property Name="PartnerID" Type="Int32" />
+          <Property Name="ManagerID" Type="Int32" />
+          <Property Name="RequestDte" Type="DateTime" Precision="3" />
+          <Property Name="StatusID" Type="Int32" />
+          <Property Name="TotalAmount" Type="Decimal" Precision="18" Scale="2" />
+          <NavigationProperty Name="Employees" Relationship="Self.FK_RequestPartners_Employees" FromRole="RequestPartners" ToRole="Employees" />
+          <NavigationProperty Name="Partners" Relationship="Self.FK_RequestPartners_Partners" FromRole="RequestPartners" ToRole="Partners" />
+          <NavigationProperty Name="PartnerSalesHistory" Relationship="Self.FK_PartnerSalesHistory_RequestPartners" FromRole="RequestPartners" ToRole="PartnerSalesHistory" />
+          <NavigationProperty Name="ProductionOrders" Relationship="Self.FK_ProductionOrders_RequestPartners" FromRole="RequestPartners" ToRole="ProductionOrders" />
+          <NavigationProperty Name="RequestDetails" Relationship="Self.FK_RequestDetails_RequestPartners" FromRole="RequestPartners" ToRole="RequestDetails" />
+          <NavigationProperty Name="Status" Relationship="Self.FK_RequestPartners_Status" FromRole="RequestPartners" ToRole="Status" />
+        </EntityType>
+        <EntityType Name="SalesPoint">
+          <Key>
+            <PropertyRef Name="SalePointID" />
+          </Key>
+          <Property Name="SalePointID" Type="Int32" Nullable="false" />
+          <Property Name="Adress" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IdPartner" Type="Int32" />
+          <NavigationProperty Name="Partners" Relationship="Self.FK_SalesPoint_Partners" FromRole="SalesPoint" ToRole="Partners" />
+        </EntityType>
+        <EntityType Name="Status">
+          <Key>
+            <PropertyRef Name="StatusID" />
+          </Key>
+          <Property Name="StatusID" Type="Int32" Nullable="false" />
+          <Property Name="NameStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="ProductionOrders" Relationship="Self.FK_ProductionOrders_Status" FromRole="Status" ToRole="ProductionOrders" />
+          <NavigationProperty Name="RequestPartners" Relationship="Self.FK_RequestPartners_Status" FromRole="Status" ToRole="RequestPartners" />
+        </EntityType>
+        <EntityType Name="Suppliers">
+          <Key>
+            <PropertyRef Name="SupplierID" />
+          </Key>
+          <Property Name="SupplierID" Type="Int32" Nullable="false" />
+          <Property Name="SupplierTypeID" Type="Int32" />
+          <Property Name="SupplierName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="INNSupplier" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="MaterialSupplies" Relationship="Self.FK_MaterialSupplies_Suppliers" FromRole="Suppliers" ToRole="MaterialSupplies" />
+          <NavigationProperty Name="TypesOfBissnes" Relationship="Self.FK_Suppliers_TypesOfBissnes" FromRole="Suppliers" ToRole="TypesOfBissnes" />
+        </EntityType>
+        <EntityType Name="SupplyDetails">
+          <Key>
+            <PropertyRef Name="SupplyDetailsID" />
+          </Key>
+          <Property Name="SupplyDetailsID" Type="Int32" Nullable="false" />
+          <Property Name="SupplyID" Type="Int32" />
+          <Property Name="MaterialID" Type="Int32" />
+          <Property Name="Quantity" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Price" Type="Decimal" Precision="18" Scale="2" />
+          <NavigationProperty Name="Materials" Relationship="Self.FK_SupplyDetails_Materials" FromRole="SupplyDetails" ToRole="Materials" />
+          <NavigationProperty Name="MaterialSupplies" Relationship="Self.FK_SupplyDetails_MaterialSupplies" FromRole="SupplyDetails" ToRole="MaterialSupplies" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="TypesOfBissnes">
+          <Key>
+            <PropertyRef Name="TypeID" />
+          </Key>
+          <Property Name="TypeID" Type="Int32" Nullable="false" />
+          <Property Name="NameType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Partners" Relationship="Self.FK_Partners_TypesOfBissnes" FromRole="TypesOfBissnes" ToRole="Partners" />
+          <NavigationProperty Name="Suppliers" Relationship="Self.FK_Suppliers_TypesOfBissnes" FromRole="TypesOfBissnes" ToRole="Suppliers" />
+        </EntityType>
+        <EntityType Name="UnitOfMeasure">
+          <Key>
+            <PropertyRef Name="UnitID" />
+          </Key>
+          <Property Name="UnitID" Type="Int32" Nullable="false" />
+          <Property Name="NameUnit" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Materials" Relationship="Self.FK_Materials_UnitOfMeasure" FromRole="UnitOfMeasure" ToRole="Materials" />
+        </EntityType>
+        <EntityType Name="Workshop">
+          <Key>
+            <PropertyRef Name="WorkshopID" />
+          </Key>
+          <Property Name="WorkshopID" Type="Int32" Nullable="false" />
+          <Property Name="NameWorkshop" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="DirectorWorkShop" Type="Int32" />
+          <Property Name="CountPeople" Type="Int32" />
+          <NavigationProperty Name="Eqipment" Relationship="Self.FK_Eqipment_Workshop" FromRole="Workshop" ToRole="Eqipment" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_Product_Workshop" FromRole="Workshop" ToRole="Product" />
+          <NavigationProperty Name="ProductionOrders" Relationship="Self.FK_ProductionOrders_Workshop" FromRole="Workshop" ToRole="ProductionOrders" />
+        </EntityType>
+        <Association Name="FK_AccessLogs_Employees">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="0..1" />
+          <End Role="AccessLogs" Type="Self.AccessLogs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="EmployeeID" />
+            </Principal>
+            <Dependent Role="AccessLogs">
+              <PropertyRef Name="EmployeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EmployeeAccess_Employees">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="0..1" />
+          <End Role="EmployeeAccess" Type="Self.EmployeeAccess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="EmployeeID" />
+            </Principal>
+            <Dependent Role="EmployeeAccess">
+              <PropertyRef Name="EmployeeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EmployeeAccess_Eqipment">
+          <End Role="Eqipment" Type="Self.Eqipment" Multiplicity="0..1" />
+          <End Role="EmployeeAccess" Type="Self.EmployeeAccess" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Eqipment">
+              <PropertyRef Name="EqipmentID" />
+            </Principal>
+            <Dependent Role="EmployeeAccess">
+              <PropertyRef Name="EquipmentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employees_FamilyStatus">
+          <End Role="FamilyStatus" Type="Self.FamilyStatus" Multiplicity="0..1" />
+          <End Role="Employees" Type="Self.Employees" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FamilyStatus">
+              <PropertyRef Name="StatusID" />
+            </Principal>
+            <Dependent Role="Employees">
+              <PropertyRef Name="IdStatus" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employees_Health">
+          <End Role="Health" Type="Self.Health" Multiplicity="0..1" />
+          <End Role="Employees" Type="Self.Employees" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Health">
+              <PropertyRef Name="HealthID" />
+            </Principal>
+            <Dependent Role="Employees">
+              <PropertyRef Name="IdHealth" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employees_Position">
+          <End Role="Position" Type="Self.Position" Multiplicity="0..1" />
+          <End Role="Employees" Type="Self.Employees" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Position">
+              <PropertyRef Name="PositionID" />
+            </Principal>
+            <Dependent Role="Employees">
+              <PropertyRef Name="IdPosition" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Logins_Employees">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="0..1" />
+          <End Role="Logins" Type="Self.Logins" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="EmployeeID" />
+            </Principal>
+            <Dependent Role="Logins">
+              <PropertyRef Name="EmployeeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductionOrders_Employees">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="0..1" />
+          <End Role="ProductionOrders" Type="Self.ProductionOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="EmployeeID" />
+            </Principal>
+            <Dependent Role="ProductionOrders">
+              <PropertyRef Name="MasterEmpID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RequestPartners_Employees">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="0..1" />
+          <End Role="RequestPartners" Type="Self.RequestPartners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="EmployeeID" />
+            </Principal>
+            <Dependent Role="RequestPartners">
+              <PropertyRef Name="ManagerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Eqipment_Workshop">
+          <End Role="Workshop" Type="Self.Workshop" Multiplicity="0..1" />
+          <End Role="Eqipment" Type="Self.Eqipment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Workshop">
+              <PropertyRef Name="WorkshopID" />
+            </Principal>
+            <Dependent Role="Eqipment">
+              <PropertyRef Name="WorkShop" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Materials_MaterialType">
+          <End Role="MaterialType" Type="Self.MaterialType" Multiplicity="0..1" />
+          <End Role="Materials" Type="Self.Materials" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MaterialType">
+              <PropertyRef Name="MaterialTypeID" />
+            </Principal>
+            <Dependent Role="Materials">
+              <PropertyRef Name="MaterialType" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Materials_UnitOfMeasure">
+          <End Role="UnitOfMeasure" Type="Self.UnitOfMeasure" Multiplicity="0..1" />
+          <End Role="Materials" Type="Self.Materials" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UnitOfMeasure">
+              <PropertyRef Name="UnitID" />
+            </Principal>
+            <Dependent Role="Materials">
+              <PropertyRef Name="UnitId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductBillOfMaterials_Materials">
+          <End Role="Materials" Type="Self.Materials" Multiplicity="0..1" />
+          <End Role="ProductBillOfMaterials" Type="Self.ProductBillOfMaterials" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Materials">
+              <PropertyRef Name="MaterialID" />
+            </Principal>
+            <Dependent Role="ProductBillOfMaterials">
+              <PropertyRef Name="MaterialID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SupplyDetails_Materials">
+          <End Role="Materials" Type="Self.Materials" Multiplicity="0..1" />
+          <End Role="SupplyDetails" Type="Self.SupplyDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Materials">
+              <PropertyRef Name="MaterialID" />
+            </Principal>
+            <Dependent Role="SupplyDetails">
+              <PropertyRef Name="MaterialID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MaterialSupplies_Suppliers">
+          <End Role="Suppliers" Type="Self.Suppliers" Multiplicity="0..1" />
+          <End Role="MaterialSupplies" Type="Self.MaterialSupplies" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Suppliers">
+              <PropertyRef Name="SupplierID" />
+            </Principal>
+            <Dependent Role="MaterialSupplies">
+              <PropertyRef Name="SupplierID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SupplyDetails_MaterialSupplies">
+          <End Role="MaterialSupplies" Type="Self.MaterialSupplies" Multiplicity="0..1" />
+          <End Role="SupplyDetails" Type="Self.SupplyDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MaterialSupplies">
+              <PropertyRef Name="MaterialSupplyID" />
+            </Principal>
+            <Dependent Role="SupplyDetails">
+              <PropertyRef Name="SupplyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PartnerDiscount_Partners">
+          <End Role="Partners" Type="Self.Partners" Multiplicity="0..1" />
+          <End Role="PartnerDiscount" Type="Self.PartnerDiscount" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Partners">
+              <PropertyRef Name="PartnerID" />
+            </Principal>
+            <Dependent Role="PartnerDiscount">
+              <PropertyRef Name="PartnerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Partners_TypesOfBissnes">
+          <End Role="TypesOfBissnes" Type="Self.TypesOfBissnes" Multiplicity="0..1" />
+          <End Role="Partners" Type="Self.Partners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TypesOfBissnes">
+              <PropertyRef Name="TypeID" />
+            </Principal>
+            <Dependent Role="Partners">
+              <PropertyRef Name="TypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PartnerSalesHistory_Partners">
+          <End Role="Partners" Type="Self.Partners" Multiplicity="0..1" />
+          <End Role="PartnerSalesHistory" Type="Self.PartnerSalesHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Partners">
+              <PropertyRef Name="PartnerID" />
+            </Principal>
+            <Dependent Role="PartnerSalesHistory">
+              <PropertyRef Name="PartnerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RequestPartners_Partners">
+          <End Role="Partners" Type="Self.Partners" Multiplicity="0..1" />
+          <End Role="RequestPartners" Type="Self.RequestPartners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Partners">
+              <PropertyRef Name="PartnerID" />
+            </Principal>
+            <Dependent Role="RequestPartners">
+              <PropertyRef Name="PartnerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SalesPoint_Partners">
+          <End Role="Partners" Type="Self.Partners" Multiplicity="0..1" />
+          <End Role="SalesPoint" Type="Self.SalesPoint" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Partners">
+              <PropertyRef Name="PartnerID" />
+            </Principal>
+            <Dependent Role="SalesPoint">
+              <PropertyRef Name="IdPartner" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PartnerSalesHistory_RequestPartners">
+          <End Role="RequestPartners" Type="Self.RequestPartners" Multiplicity="0..1" />
+          <End Role="PartnerSalesHistory" Type="Self.PartnerSalesHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RequestPartners">
+              <PropertyRef Name="RequestID" />
+            </Principal>
+            <Dependent Role="PartnerSalesHistory">
+              <PropertyRef Name="RequestID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product_ProductType">
+          <End Role="ProductType" Type="Self.ProductType" Multiplicity="0..1" />
+          <End Role="Product" Type="Self.Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductType">
+              <PropertyRef Name="ProductTypeID" />
+            </Principal>
+            <Dependent Role="Product">
+              <PropertyRef Name="ProductTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product_Workshop">
+          <End Role="Workshop" Type="Self.Workshop" Multiplicity="0..1" />
+          <End Role="Product" Type="Self.Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Workshop">
+              <PropertyRef Name="WorkshopID" />
+            </Principal>
+            <Dependent Role="Product">
+              <PropertyRef Name="WorkshopID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductBillOfMaterials_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="ProductBillOfMaterials" Type="Self.ProductBillOfMaterials" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="ProductID" />
+            </Principal>
+            <Dependent Role="ProductBillOfMaterials">
+              <PropertyRef Name="ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RequestDetails_Product">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="RequestDetails" Type="Self.RequestDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="ProductID" />
+            </Principal>
+            <Dependent Role="RequestDetails">
+              <PropertyRef Name="ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductionOrders_RequestPartners">
+          <End Role="RequestPartners" Type="Self.RequestPartners" Multiplicity="0..1" />
+          <End Role="ProductionOrders" Type="Self.ProductionOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RequestPartners">
+              <PropertyRef Name="RequestID" />
+            </Principal>
+            <Dependent Role="ProductionOrders">
+              <PropertyRef Name="RequestID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductionOrders_Status">
+          <End Role="Status" Type="Self.Status" Multiplicity="0..1" />
+          <End Role="ProductionOrders" Type="Self.ProductionOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Status">
+              <PropertyRef Name="StatusID" />
+            </Principal>
+            <Dependent Role="ProductionOrders">
+              <PropertyRef Name="StatusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductionOrders_Workshop">
+          <End Role="Workshop" Type="Self.Workshop" Multiplicity="0..1" />
+          <End Role="ProductionOrders" Type="Self.ProductionOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Workshop">
+              <PropertyRef Name="WorkshopID" />
+            </Principal>
+            <Dependent Role="ProductionOrders">
+              <PropertyRef Name="WorkShopID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RequestDetails_RequestPartners">
+          <End Role="RequestPartners" Type="Self.RequestPartners" Multiplicity="0..1" />
+          <End Role="RequestDetails" Type="Self.RequestDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RequestPartners">
+              <PropertyRef Name="RequestID" />
+            </Principal>
+            <Dependent Role="RequestDetails">
+              <PropertyRef Name="RequestID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RequestPartners_Status">
+          <End Role="Status" Type="Self.Status" Multiplicity="0..1" />
+          <End Role="RequestPartners" Type="Self.RequestPartners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Status">
+              <PropertyRef Name="StatusID" />
+            </Principal>
+            <Dependent Role="RequestPartners">
+              <PropertyRef Name="StatusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Suppliers_TypesOfBissnes">
+          <End Role="TypesOfBissnes" Type="Self.TypesOfBissnes" Multiplicity="0..1" />
+          <End Role="Suppliers" Type="Self.Suppliers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TypesOfBissnes">
+              <PropertyRef Name="TypeID" />
+            </Principal>
+            <Dependent Role="Suppliers">
+              <PropertyRef Name="SupplierTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="WallStoreEntities1" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AccessLogs" EntityType="Self.AccessLogs" />
+          <EntitySet Name="EmployeeAccess" EntityType="Self.EmployeeAccess" />
+          <EntitySet Name="Employees" EntityType="Self.Employees" />
+          <EntitySet Name="Eqipment" EntityType="Self.Eqipment" />
+          <EntitySet Name="FamilyStatus" EntityType="Self.FamilyStatus" />
+          <EntitySet Name="Health" EntityType="Self.Health" />
+          <EntitySet Name="Logins" EntityType="Self.Logins" />
+          <EntitySet Name="Materials" EntityType="Self.Materials" />
+          <EntitySet Name="MaterialSupplies" EntityType="Self.MaterialSupplies" />
+          <EntitySet Name="MaterialType" EntityType="Self.MaterialType" />
+          <EntitySet Name="PartnerDiscount" EntityType="Self.PartnerDiscount" />
+          <EntitySet Name="Partners" EntityType="Self.Partners" />
+          <EntitySet Name="PartnerSalesHistory" EntityType="Self.PartnerSalesHistory" />
+          <EntitySet Name="Position" EntityType="Self.Position" />
+          <EntitySet Name="Product" EntityType="Self.Product" />
+          <EntitySet Name="ProductBillOfMaterials" EntityType="Self.ProductBillOfMaterials" />
+          <EntitySet Name="ProductionOrders" EntityType="Self.ProductionOrders" />
+          <EntitySet Name="ProductType" EntityType="Self.ProductType" />
+          <EntitySet Name="RequestDetails" EntityType="Self.RequestDetails" />
+          <EntitySet Name="RequestPartners" EntityType="Self.RequestPartners" />
+          <EntitySet Name="SalesPoint" EntityType="Self.SalesPoint" />
+          <EntitySet Name="Status" EntityType="Self.Status" />
+          <EntitySet Name="Suppliers" EntityType="Self.Suppliers" />
+          <EntitySet Name="SupplyDetails" EntityType="Self.SupplyDetails" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="TypesOfBissnes" EntityType="Self.TypesOfBissnes" />
+          <EntitySet Name="UnitOfMeasure" EntityType="Self.UnitOfMeasure" />
+          <EntitySet Name="Workshop" EntityType="Self.Workshop" />
+          <AssociationSet Name="FK_AccessLogs_Employees" Association="Self.FK_AccessLogs_Employees">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="AccessLogs" EntitySet="AccessLogs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EmployeeAccess_Employees" Association="Self.FK_EmployeeAccess_Employees">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="EmployeeAccess" EntitySet="EmployeeAccess" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EmployeeAccess_Eqipment" Association="Self.FK_EmployeeAccess_Eqipment">
+            <End Role="Eqipment" EntitySet="Eqipment" />
+            <End Role="EmployeeAccess" EntitySet="EmployeeAccess" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employees_FamilyStatus" Association="Self.FK_Employees_FamilyStatus">
+            <End Role="FamilyStatus" EntitySet="FamilyStatus" />
+            <End Role="Employees" EntitySet="Employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employees_Health" Association="Self.FK_Employees_Health">
+            <End Role="Health" EntitySet="Health" />
+            <End Role="Employees" EntitySet="Employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employees_Position" Association="Self.FK_Employees_Position">
+            <End Role="Position" EntitySet="Position" />
+            <End Role="Employees" EntitySet="Employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Logins_Employees" Association="Self.FK_Logins_Employees">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="Logins" EntitySet="Logins" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductionOrders_Employees" Association="Self.FK_ProductionOrders_Employees">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="ProductionOrders" EntitySet="ProductionOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RequestPartners_Employees" Association="Self.FK_RequestPartners_Employees">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="RequestPartners" EntitySet="RequestPartners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Eqipment_Workshop" Association="Self.FK_Eqipment_Workshop">
+            <End Role="Workshop" EntitySet="Workshop" />
+            <End Role="Eqipment" EntitySet="Eqipment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Materials_MaterialType" Association="Self.FK_Materials_MaterialType">
+            <End Role="MaterialType" EntitySet="MaterialType" />
+            <End Role="Materials" EntitySet="Materials" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Materials_UnitOfMeasure" Association="Self.FK_Materials_UnitOfMeasure">
+            <End Role="UnitOfMeasure" EntitySet="UnitOfMeasure" />
+            <End Role="Materials" EntitySet="Materials" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductBillOfMaterials_Materials" Association="Self.FK_ProductBillOfMaterials_Materials">
+            <End Role="Materials" EntitySet="Materials" />
+            <End Role="ProductBillOfMaterials" EntitySet="ProductBillOfMaterials" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SupplyDetails_Materials" Association="Self.FK_SupplyDetails_Materials">
+            <End Role="Materials" EntitySet="Materials" />
+            <End Role="SupplyDetails" EntitySet="SupplyDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MaterialSupplies_Suppliers" Association="Self.FK_MaterialSupplies_Suppliers">
+            <End Role="Suppliers" EntitySet="Suppliers" />
+            <End Role="MaterialSupplies" EntitySet="MaterialSupplies" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SupplyDetails_MaterialSupplies" Association="Self.FK_SupplyDetails_MaterialSupplies">
+            <End Role="MaterialSupplies" EntitySet="MaterialSupplies" />
+            <End Role="SupplyDetails" EntitySet="SupplyDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PartnerDiscount_Partners" Association="Self.FK_PartnerDiscount_Partners">
+            <End Role="Partners" EntitySet="Partners" />
+            <End Role="PartnerDiscount" EntitySet="PartnerDiscount" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Partners_TypesOfBissnes" Association="Self.FK_Partners_TypesOfBissnes">
+            <End Role="TypesOfBissnes" EntitySet="TypesOfBissnes" />
+            <End Role="Partners" EntitySet="Partners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PartnerSalesHistory_Partners" Association="Self.FK_PartnerSalesHistory_Partners">
+            <End Role="Partners" EntitySet="Partners" />
+            <End Role="PartnerSalesHistory" EntitySet="PartnerSalesHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RequestPartners_Partners" Association="Self.FK_RequestPartners_Partners">
+            <End Role="Partners" EntitySet="Partners" />
+            <End Role="RequestPartners" EntitySet="RequestPartners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SalesPoint_Partners" Association="Self.FK_SalesPoint_Partners">
+            <End Role="Partners" EntitySet="Partners" />
+            <End Role="SalesPoint" EntitySet="SalesPoint" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PartnerSalesHistory_RequestPartners" Association="Self.FK_PartnerSalesHistory_RequestPartners">
+            <End Role="RequestPartners" EntitySet="RequestPartners" />
+            <End Role="PartnerSalesHistory" EntitySet="PartnerSalesHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product_ProductType" Association="Self.FK_Product_ProductType">
+            <End Role="ProductType" EntitySet="ProductType" />
+            <End Role="Product" EntitySet="Product" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product_Workshop" Association="Self.FK_Product_Workshop">
+            <End Role="Workshop" EntitySet="Workshop" />
+            <End Role="Product" EntitySet="Product" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductBillOfMaterials_Product" Association="Self.FK_ProductBillOfMaterials_Product">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="ProductBillOfMaterials" EntitySet="ProductBillOfMaterials" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RequestDetails_Product" Association="Self.FK_RequestDetails_Product">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="RequestDetails" EntitySet="RequestDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductionOrders_RequestPartners" Association="Self.FK_ProductionOrders_RequestPartners">
+            <End Role="RequestPartners" EntitySet="RequestPartners" />
+            <End Role="ProductionOrders" EntitySet="ProductionOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductionOrders_Status" Association="Self.FK_ProductionOrders_Status">
+            <End Role="Status" EntitySet="Status" />
+            <End Role="ProductionOrders" EntitySet="ProductionOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductionOrders_Workshop" Association="Self.FK_ProductionOrders_Workshop">
+            <End Role="Workshop" EntitySet="Workshop" />
+            <End Role="ProductionOrders" EntitySet="ProductionOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RequestDetails_RequestPartners" Association="Self.FK_RequestDetails_RequestPartners">
+            <End Role="RequestPartners" EntitySet="RequestPartners" />
+            <End Role="RequestDetails" EntitySet="RequestDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RequestPartners_Status" Association="Self.FK_RequestPartners_Status">
+            <End Role="Status" EntitySet="Status" />
+            <End Role="RequestPartners" EntitySet="RequestPartners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Suppliers_TypesOfBissnes" Association="Self.FK_Suppliers_TypesOfBissnes">
+            <End Role="TypesOfBissnes" EntitySet="TypesOfBissnes" />
+            <End Role="Suppliers" EntitySet="Suppliers" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище WallStoreModelContainer" CdmEntityContainer="WallStoreEntities1">
+          <EntitySetMapping Name="AccessLogs">
+            <EntityTypeMapping TypeName="WallStoreModel.AccessLogs">
+              <MappingFragment StoreEntitySet="AccessLogs">
+                <ScalarProperty Name="LogID" ColumnName="LogID" />
+                <ScalarProperty Name="EmployeID" ColumnName="EmployeID" />
+                <ScalarProperty Name="EntryTime" ColumnName="EntryTime" />
+                <ScalarProperty Name="ExitTime" ColumnName="ExitTime" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EmployeeAccess">
+            <EntityTypeMapping TypeName="WallStoreModel.EmployeeAccess">
+              <MappingFragment StoreEntitySet="EmployeeAccess">
+                <ScalarProperty Name="AccesID" ColumnName="AccesID" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="EquipmentID" ColumnName="EquipmentID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Employees">
+            <EntityTypeMapping TypeName="WallStoreModel.Employees">
+              <MappingFragment StoreEntitySet="Employees">
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="Surname" ColumnName="Surname" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Patronymic" ColumnName="Patronymic" />
+                <ScalarProperty Name="Birthday" ColumnName="Birthday" />
+                <ScalarProperty Name="PassportSeries" ColumnName="PassportSeries" />
+                <ScalarProperty Name="PassportNumber" ColumnName="PassportNumber" />
+                <ScalarProperty Name="IdStatus" ColumnName="IdStatus" />
+                <ScalarProperty Name="IdPosition" ColumnName="IdPosition" />
+                <ScalarProperty Name="IdHealth" ColumnName="IdHealth" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Eqipment">
+            <EntityTypeMapping TypeName="WallStoreModel.Eqipment">
+              <MappingFragment StoreEntitySet="Eqipment">
+                <ScalarProperty Name="EqipmentID" ColumnName="EqipmentID" />
+                <ScalarProperty Name="NameEquipment" ColumnName="NameEquipment" />
+                <ScalarProperty Name="WorkShop" ColumnName="WorkShop" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FamilyStatus">
+            <EntityTypeMapping TypeName="WallStoreModel.FamilyStatus">
+              <MappingFragment StoreEntitySet="FamilyStatus">
+                <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+                <ScalarProperty Name="NameStatus" ColumnName="NameStatus" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Health">
+            <EntityTypeMapping TypeName="WallStoreModel.Health">
+              <MappingFragment StoreEntitySet="Health">
+                <ScalarProperty Name="HealthID" ColumnName="HealthID" />
+                <ScalarProperty Name="NameHealth" ColumnName="NameHealth" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Logins">
+            <EntityTypeMapping TypeName="WallStoreModel.Logins">
+              <MappingFragment StoreEntitySet="Logins">
+                <ScalarProperty Name="LoginID" ColumnName="LoginID" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Materials">
+            <EntityTypeMapping TypeName="WallStoreModel.Materials">
+              <MappingFragment StoreEntitySet="Materials">
+                <ScalarProperty Name="MaterialID" ColumnName="MaterialID" />
+                <ScalarProperty Name="MaterialType" ColumnName="MaterialType" />
+                <ScalarProperty Name="NameMaterial" ColumnName="NameMaterial" />
+                <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+                <ScalarProperty Name="QuantityPerPackage" ColumnName="QuantityPerPackage" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
+                <ScalarProperty Name="MinSockQuantity" ColumnName="MinSockQuantity" />
+                <ScalarProperty Name="StockQuantuty" ColumnName="StockQuantuty" />
+                <ScalarProperty Name="PricePerUnit" ColumnName="PricePerUnit" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MaterialSupplies">
+            <EntityTypeMapping TypeName="WallStoreModel.MaterialSupplies">
+              <MappingFragment StoreEntitySet="MaterialSupplies">
+                <ScalarProperty Name="MaterialSupplyID" ColumnName="MaterialSupplyID" />
+                <ScalarProperty Name="SupplierID" ColumnName="SupplierID" />
+                <ScalarProperty Name="SupplyDate" ColumnName="SupplyDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MaterialType">
+            <EntityTypeMapping TypeName="WallStoreModel.MaterialType">
+              <MappingFragment StoreEntitySet="MaterialType">
+                <ScalarProperty Name="MaterialTypeID" ColumnName="MaterialTypeID" />
+                <ScalarProperty Name="NameType" ColumnName="NameType" />
+                <ScalarProperty Name="ProcentOfSpoilage" ColumnName="ProcentOfSpoilage" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PartnerDiscount">
+            <EntityTypeMapping TypeName="WallStoreModel.PartnerDiscount">
+              <MappingFragment StoreEntitySet="PartnerDiscount">
+                <ScalarProperty Name="DiscountID" ColumnName="DiscountID" />
+                <ScalarProperty Name="PartnerID" ColumnName="PartnerID" />
+                <ScalarProperty Name="TotalSalesVolume" ColumnName="TotalSalesVolume" />
+                <ScalarProperty Name="CurrentDiscount" ColumnName="CurrentDiscount" />
+                <ScalarProperty Name="CalculationDate" ColumnName="CalculationDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Partners">
+            <EntityTypeMapping TypeName="WallStoreModel.Partners">
+              <MappingFragment StoreEntitySet="Partners">
+                <ScalarProperty Name="PartnerID" ColumnName="PartnerID" />
+                <ScalarProperty Name="CompanyName" ColumnName="CompanyName" />
+                <ScalarProperty Name="UrAdress" ColumnName="UrAdress" />
+                <ScalarProperty Name="INN" ColumnName="INN" />
+                <ScalarProperty Name="DirectorFullName" ColumnName="DirectorFullName" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="LogoPath" ColumnName="LogoPath" />
+                <ScalarProperty Name="Raiting" ColumnName="Raiting" />
+                <ScalarProperty Name="TypeId" ColumnName="TypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PartnerSalesHistory">
+            <EntityTypeMapping TypeName="WallStoreModel.PartnerSalesHistory">
+              <MappingFragment StoreEntitySet="PartnerSalesHistory">
+                <ScalarProperty Name="SaleID" ColumnName="SaleID" />
+                <ScalarProperty Name="PartnerID" ColumnName="PartnerID" />
+                <ScalarProperty Name="RequestID" ColumnName="RequestID" />
+                <ScalarProperty Name="SaleDate" ColumnName="SaleDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Position">
+            <EntityTypeMapping TypeName="WallStoreModel.Position">
+              <MappingFragment StoreEntitySet="Position">
+                <ScalarProperty Name="PositionID" ColumnName="PositionID" />
+                <ScalarProperty Name="NamePosition" ColumnName="NamePosition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Product">
+            <EntityTypeMapping TypeName="WallStoreModel.Product">
+              <MappingFragment StoreEntitySet="Product">
+                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+                <ScalarProperty Name="Article" ColumnName="Article" />
+                <ScalarProperty Name="ProductTypeId" ColumnName="ProductTypeId" />
+                <ScalarProperty Name="NameProduct" ColumnName="NameProduct" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
+                <ScalarProperty Name="MinPrice" ColumnName="MinPrice" />
+                <ScalarProperty Name="WeightNETTO" ColumnName="WeightNETTO" />
+                <ScalarProperty Name="CostPrice" ColumnName="CostPrice" />
+                <ScalarProperty Name="WorkshopID" ColumnName="WorkshopID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ProductBillOfMaterials">
+            <EntityTypeMapping TypeName="WallStoreModel.ProductBillOfMaterials">
+              <MappingFragment StoreEntitySet="ProductBillOfMaterials">
+                <ScalarProperty Name="ProductBillOfMaterials1" ColumnName="ProductBillOfMaterials" />
+                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+                <ScalarProperty Name="MaterialID" ColumnName="MaterialID" />
+                <ScalarProperty Name="QuantityRequired" ColumnName="QuantityRequired" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ProductionOrders">
+            <EntityTypeMapping TypeName="WallStoreModel.ProductionOrders">
+              <MappingFragment StoreEntitySet="ProductionOrders">
+                <ScalarProperty Name="PodOrderID" ColumnName="PodOrderID" />
+                <ScalarProperty Name="RequestID" ColumnName="RequestID" />
+                <ScalarProperty Name="StartsDate" ColumnName="StartsDate" />
+                <ScalarProperty Name="PlannedEndDate" ColumnName="PlannedEndDate" />
+                <ScalarProperty Name="ActualEndDate" ColumnName="ActualEndDate" />
+                <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+                <ScalarProperty Name="MasterEmpID" ColumnName="MasterEmpID" />
+                <ScalarProperty Name="WorkShopID" ColumnName="WorkShopID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ProductType">
+            <EntityTypeMapping TypeName="WallStoreModel.ProductType">
+              <MappingFragment StoreEntitySet="ProductType">
+                <ScalarProperty Name="ProductTypeID" ColumnName="ProductTypeID" />
+                <ScalarProperty Name="NameTypeProducts" ColumnName="NameTypeProducts" />
+                <ScalarProperty Name="TypeCoefficient" ColumnName="TypeCoefficient" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RequestDetails">
+            <EntityTypeMapping TypeName="WallStoreModel.RequestDetails">
+              <MappingFragment StoreEntitySet="RequestDetails">
+                <ScalarProperty Name="RequestDetailsID" ColumnName="RequestDetailsID" />
+                <ScalarProperty Name="RequestID" ColumnName="RequestID" />
+                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RequestPartners">
+            <EntityTypeMapping TypeName="WallStoreModel.RequestPartners">
+              <MappingFragment StoreEntitySet="RequestPartners">
+                <ScalarProperty Name="RequestID" ColumnName="RequestID" />
+                <ScalarProperty Name="PartnerID" ColumnName="PartnerID" />
+                <ScalarProperty Name="ManagerID" ColumnName="ManagerID" />
+                <ScalarProperty Name="RequestDte" ColumnName="RequestDte" />
+                <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+                <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SalesPoint">
+            <EntityTypeMapping TypeName="WallStoreModel.SalesPoint">
+              <MappingFragment StoreEntitySet="SalesPoint">
+                <ScalarProperty Name="SalePointID" ColumnName="SalePointID" />
+                <ScalarProperty Name="Adress" ColumnName="Adress" />
+                <ScalarProperty Name="IdPartner" ColumnName="IdPartner" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Status">
+            <EntityTypeMapping TypeName="WallStoreModel.Status">
+              <MappingFragment StoreEntitySet="Status">
+                <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+                <ScalarProperty Name="NameStatus" ColumnName="NameStatus" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Suppliers">
+            <EntityTypeMapping TypeName="WallStoreModel.Suppliers">
+              <MappingFragment StoreEntitySet="Suppliers">
+                <ScalarProperty Name="SupplierID" ColumnName="SupplierID" />
+                <ScalarProperty Name="SupplierTypeID" ColumnName="SupplierTypeID" />
+                <ScalarProperty Name="SupplierName" ColumnName="SupplierName" />
+                <ScalarProperty Name="INNSupplier" ColumnName="INNSupplier" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SupplyDetails">
+            <EntityTypeMapping TypeName="WallStoreModel.SupplyDetails">
+              <MappingFragment StoreEntitySet="SupplyDetails">
+                <ScalarProperty Name="SupplyDetailsID" ColumnName="SupplyDetailsID" />
+                <ScalarProperty Name="SupplyID" ColumnName="SupplyID" />
+                <ScalarProperty Name="MaterialID" ColumnName="MaterialID" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="WallStoreModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TypesOfBissnes">
+            <EntityTypeMapping TypeName="WallStoreModel.TypesOfBissnes">
+              <MappingFragment StoreEntitySet="TypesOfBissnes">
+                <ScalarProperty Name="TypeID" ColumnName="TypeID" />
+                <ScalarProperty Name="NameType" ColumnName="NameType" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UnitOfMeasure">
+            <EntityTypeMapping TypeName="WallStoreModel.UnitOfMeasure">
+              <MappingFragment StoreEntitySet="UnitOfMeasure">
+                <ScalarProperty Name="UnitID" ColumnName="UnitID" />
+                <ScalarProperty Name="NameUnit" ColumnName="NameUnit" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Workshop">
+            <EntityTypeMapping TypeName="WallStoreModel.Workshop">
+              <MappingFragment StoreEntitySet="Workshop">
+                <ScalarProperty Name="WorkshopID" ColumnName="WorkshopID" />
+                <ScalarProperty Name="NameWorkshop" ColumnName="NameWorkshop" />
+                <ScalarProperty Name="DirectorWorkShop" ColumnName="DirectorWorkShop" />
+                <ScalarProperty Name="CountPeople" ColumnName="CountPeople" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

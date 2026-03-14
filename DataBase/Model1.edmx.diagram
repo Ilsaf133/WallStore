@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="51669e4b280d4c89b3abf0b5edb7f9e7" Name="Diagram1">
+        <EntityTypeShape EntityType="WallStoreModel.AccessLogs" Width="1.5" PointX="5.25" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.EmployeeAccess" Width="1.5" PointX="8.25" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.Employees" Width="1.5" PointX="3" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.Eqipment" Width="1.5" PointX="6" PointY="23.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.FamilyStatus" Width="1.5" PointX="0.75" PointY="10.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.Health" Width="1.5" PointX="0.75" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.Logins" Width="1.5" PointX="5.25" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.Materials" Width="1.5" PointX="13" PointY="2.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.MaterialSupplies" Width="1.5" PointX="13" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.MaterialType" Width="1.5" PointX="10.75" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.PartnerDiscount" Width="1.5" PointX="8.25" PointY="18.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.Partners" Width="1.5" PointX="6" PointY="18" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.PartnerSalesHistory" Width="1.5" PointX="10.5" PointY="14.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.Position" Width="1.5" PointX="0.75" PointY="13.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.Product" Width="1.5" PointX="8.25" PointY="26.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.ProductBillOfMaterials" Width="1.5" PointX="15.25" PointY="15.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.ProductionOrders" Width="1.5" PointX="8.25" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.ProductType" Width="1.5" PointX="6" PointY="27.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.RequestDetails" Width="1.5" PointX="10.5" PointY="11.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.RequestPartners" Width="1.5" PointX="8.25" PointY="13.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.SalesPoint" Width="1.5" PointX="8.25" PointY="21.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.Status" Width="1.5" PointX="6" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.Suppliers" Width="1.5" PointX="10.75" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.SupplyDetails" Width="1.5" PointX="15.25" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.TypesOfBissnes" Width="1.5" PointX="3.75" PointY="19" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.UnitOfMeasure" Width="1.5" PointX="10.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="WallStoreModel.Workshop" Width="1.5" PointX="6" PointY="2.375" IsExpanded="true" />
+        <AssociationConnector Association="WallStoreModel.FK_AccessLogs_Employees" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_EmployeeAccess_Employees" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_EmployeeAccess_Eqipment" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_Employees_FamilyStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_Employees_Health" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_Employees_Position" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_Logins_Employees" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_ProductionOrders_Employees" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_RequestPartners_Employees" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_Eqipment_Workshop" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_Materials_MaterialType" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_Materials_UnitOfMeasure" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_ProductBillOfMaterials_Materials" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_SupplyDetails_Materials" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_MaterialSupplies_Suppliers" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_SupplyDetails_MaterialSupplies" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_PartnerDiscount_Partners" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_Partners_TypesOfBissnes" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_PartnerSalesHistory_Partners" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_RequestPartners_Partners" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_SalesPoint_Partners" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_PartnerSalesHistory_RequestPartners" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_Product_ProductType" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_Product_Workshop" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_ProductBillOfMaterials_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_RequestDetails_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_ProductionOrders_RequestPartners" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_ProductionOrders_Status" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_ProductionOrders_Workshop" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_RequestDetails_RequestPartners" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_RequestPartners_Status" ManuallyRouted="false" />
+        <AssociationConnector Association="WallStoreModel.FK_Suppliers_TypesOfBissnes" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
